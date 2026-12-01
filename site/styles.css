@@ -225,33 +225,33 @@ p { margin: 0 0 1em; }
 .hero__inner { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 60px; align-items: center; }
 .hero__lead { font-size: 1.22rem; color: var(--text-soft); max-width: 30ch; margin: 26px 0 38px; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 26px; }
-.hero__photo { margin: 0; position: relative; justify-self: center; width: 100%; }
+.hero__photo { margin: 0; position: relative; justify-self: center; width: 100%; max-width: 420px; }
 /* форма «речной камень»: мягкий асимметричный овал */
 .hero__photo::before {
-  content: ""; position: absolute; inset: 6% -6% -6% 6%;
-  border-radius: 38% 62% 47% 53% / 46% 37% 63% 54%;
+  content: ""; position: absolute; inset: 5% -7% -4% 7%;
+  border-radius: 46% 54% 44% 56% / 40% 44% 50% 54%;
   background: var(--warm-2); opacity: .2;
   animation: pebble 16s ease-in-out infinite alternate-reverse;
 }
 .hero__photo::after {
   /* тонкий контур-«волна» вокруг фото */
-  content: ""; position: absolute; inset: -5% 4% 3% -5%;
-  border-radius: 61% 39% 52% 48% / 44% 59% 41% 56%;
+  content: ""; position: absolute; inset: -4% 5% 2% -6%;
+  border-radius: 58% 42% 40% 60% / 44% 38% 56% 52%;
   border: 1.5px solid var(--accent-soft); opacity: .55; pointer-events: none;
   animation: pebble 20s ease-in-out infinite alternate;
 }
 .hero__photo img {
-  position: relative; z-index: 1; width: 100%; height: auto; aspect-ratio: 1 / 1.08; object-fit: cover;
-  border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+  position: relative; z-index: 1; width: 100%; height: auto; aspect-ratio: 896 / 1280; object-fit: cover;
+  border-radius: 55% 45% 38% 62% / 42% 38% 46% 50%;
   box-shadow: var(--shadow);
   animation: pebble-img 18s ease-in-out infinite alternate;
 }
 @keyframes pebble {
-  50% { border-radius: 55% 45% 38% 62% / 52% 61% 39% 48%; }
-  100% { border-radius: 44% 56% 60% 40% / 40% 47% 53% 60%; }
+  50% { border-radius: 52% 48% 36% 64% / 46% 40% 50% 46%; }
+  100% { border-radius: 44% 56% 48% 52% / 38% 46% 48% 56%; }
 }
 @keyframes pebble-img {
-  100% { border-radius: 52% 48% 62% 38% / 46% 56% 44% 54%; }
+  100% { border-radius: 48% 52% 44% 56% / 38% 42% 50% 46%; }
 }
 
 /* ===== Секции ===== */
@@ -265,7 +265,6 @@ p { margin: 0 0 1em; }
 .about__text { font-size: 1.08rem; color: var(--text-soft); }
 .facts { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
 .facts li { grid-column: span 2; padding: 22px 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
-.facts li:nth-child(n+4) { grid-column: span 3; }
 .facts strong { display: block; font-family: var(--serif); font-size: 1.95rem; font-weight: 500; color: var(--accent); line-height: 1.1; }
 .facts span { font-size: .88rem; line-height: 1.4; display: block; margin-top: 6px; }
 
@@ -299,6 +298,20 @@ p { margin: 0 0 1em; }
 .card--cta h3::before { background: #5f7149; }
 .card--cta p { color: #5e554a; }
 .card__go { display: inline-flex; align-items: center; gap: .5em; font-weight: 600; font-size: .95rem; margin-top: 18px; }
+
+/* «Не нашли свой запрос?» — широкий блок под карточками */
+.note {
+  margin-top: 18px; padding: 40px 44px; border-radius: var(--radius);
+  background: rgba(244, 237, 225, .1); border: 1px solid rgba(244, 237, 225, .18);
+  display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px 60px; align-items: start;
+}
+.note__head h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 26px; }
+.note__head h3::before {
+  content: ""; display: block; width: 28px; height: 2px; border-radius: 2px;
+  background: var(--accent-soft); margin-bottom: 20px;
+}
+.note__text p { margin: 0 0 1em; color: rgba(244, 237, 225, .82); font-size: 1rem; }
+.note__text p:last-child { margin-bottom: 0; }
 
 /* Education / slider */
 .education { background: var(--bg); padding-bottom: 100px; transition: background-color .4s; }
@@ -364,8 +377,8 @@ p { margin: 0 0 1em; }
     radial-gradient(ellipse at 100% 100%, rgba(92, 68, 51, .45), transparent 50%);
 }
 .contacts__inner { position: relative; }
-.contacts__lead { max-width: 46ch; margin: 22px auto 40px; color: rgba(244, 237, 225, .75); font-size: 1.1rem; }
-.contacts__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.contacts__lead { max-width: 46ch; margin: 22px auto 0; color: rgba(244, 237, 225, .75); font-size: 1.1rem; }
+.contacts__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px; }
 
 /* Footer */
 .footer { background: var(--footer-bg); color: rgba(244, 237, 225, .55); font-size: .86rem; padding: 26px 0; padding-bottom: max(26px, env(safe-area-inset-bottom)); }
@@ -450,7 +463,6 @@ p { margin: 0 0 1em; }
   .about__text { font-size: 1rem; }
   .facts { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
   .facts li, .facts li:nth-child(n+4) { grid-column: span 1; padding: 18px 16px; border-radius: 18px; }
-  .facts li:last-child { grid-column: span 2; }
   .facts strong { font-size: 1.6rem; }
 
   .cards { grid-template-columns: 1fr; gap: 12px; }
@@ -458,6 +470,11 @@ p { margin: 0 0 1em; }
   .card h3 { font-size: 1.4rem; }
   .card h3::before { margin-bottom: 14px; }
 
+  .note { grid-template-columns: 1fr; padding: 28px 22px; border-radius: 18px; gap: 0; }
+  .note__head { display: contents; }
+  .note__head h3 { order: 1; margin-bottom: 16px; }
+  .note__text { order: 2; }
+  .note__head .btn { order: 3; margin-top: 24px; width: 100%; }
   .section__head--row { flex-direction: column; align-items: flex-start; gap: 0; }
   .slider__controls { display: none; }
   .slider { gap: 14px; padding-bottom: 18px; }
@@ -476,7 +493,8 @@ p { margin: 0 0 1em; }
   .info__value { font-size: 1.3rem; text-align: right; }
 
   .contacts { padding: 84px 0 96px; }
-  .contacts__lead { font-size: 1rem; margin: 18px auto 30px; }
+  .contacts__lead { font-size: 1rem; margin: 18px auto 0; }
+  .contacts__actions { margin-top: 30px; }
   .contacts__actions { flex-direction: column; }
   .contacts__actions .btn { width: 100%; }
 
